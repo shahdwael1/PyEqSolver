@@ -89,3 +89,42 @@ The package handles the following exceptions:
 ## License
 
 This project was developed as a Python programming project.
+
+
+
+### Free-form Equations
+
+The parser supports free-form equations, allowing variables and constants on both sides of an equation.
+
+To enable this feature, use the `--free-form` flag:
+
+```bash
+python main.py data/free_form.txt --free-form
+```
+
+Example input:
+
+```text
+2x + y + z = y + 8
+x + 3y + z = 12
+x + y + 4z = 17
+```
+
+The parser rearranges the equations by moving all variable terms to the left-hand side and constants to the right-hand side.
+
+Example solution:
+
+```json
+"status": "SUCCESS",
+  "system_info": {
+    "num_variables": 3,
+    "num_equations": 3
+  },
+  "solution": {
+    "x": 2.45,
+    "y": 2.15,
+    "z": 3.1
+  }
+```
+
+Without the `--free-form` flag, the parser uses the original equation format.
