@@ -28,5 +28,13 @@ class TestEquationParser(unittest.TestCase):
             EquationParser(DATA_DIR / "does_not_exist.txt").parse()
 
 
+    def test_variables_on_both_sides(self):
+        matrix, variables = EquationParser(
+        DATA_DIR / "free_form_1.txt",free_form=True).parse()
+
+        self.assertEqual(variables, ["x", "y"])
+        self.assertEqual(matrix, [[2.0, 2.0, 10.0]])
+
+
 if __name__ == "__main__":
     unittest.main()

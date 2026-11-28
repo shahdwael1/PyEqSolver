@@ -1,12 +1,5 @@
 {
-  "status": "SUCCESS",
-  "system_info": {
-    "num_variables": 3,
-    "num_equations": 3
-  },
-  "solution": {
-    "x1": 0.0,
-    "x2": 1.0,
-    "x3": 2.0
-  }
+  "status": "ERROR",
+  "error_type": "FileNotFoundError",
+  "message": "[Errno 2] No such file or directory: 'data\\\\dimension_mismatsh.txt'"
 }

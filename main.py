@@ -1,3 +1,4 @@
+import argparse
 import sys
 
 from pyeqsolver import EquationParser, GaussianSolver, JSONExporter
@@ -6,14 +7,39 @@ from pyeqsolver.exceptions import PyEqSolverError
 
 def main():
 
-    input_path = "data/input_equations.txt"
-    output_path = "data/solution.json"
+    arg_parser = argparse.ArgumentParser(
+    description="Solve a system of linear equations."
+    )
+
+    arg_parser.add_argument(
+        "input",
+        nargs="?",
+        default="data/input_equations.txt",
+        help="Path to the input equations file."
+    )
+
+    arg_parser.add_argument(
+        "-o", "--output",
+        default="data/solution.json",
+        help="Path to the output JSON file."
+    )
+
+    arg_parser.add_argument(
+        "--free-form",
+        action="store_true",
+        help="Enable free-form equations."
+    )
+
+    args = arg_parser.parse_args()
+
+    input_path = args.input
+    output_path = args.output
 
     exporter = JSONExporter(output_path)
 
     try:
         # 1. Parse equations
-        parser = EquationParser(input_path)
+        parser = EquationParser(input_path,free_form=args.free_form)
         matrix, variables = parser.parse()
 
         # 2. Solve the system

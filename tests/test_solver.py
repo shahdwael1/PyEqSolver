@@ -69,5 +69,7 @@ class TestGaussianSolver(unittest.TestCase):
             self.solve_case("case9.txt")
 
 
+
 if __name__ == "__main__":
     unittest.main()
+

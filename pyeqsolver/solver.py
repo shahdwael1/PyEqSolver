@@ -3,12 +3,13 @@ from pyeqsolver.exceptions import DimensionMismatchException,InconsistentSystemE
 class GaussianSolver:
 
     def __init__(self, matrix,variables):
+        """Copy the augmented matrix and store the variable names."""
         self.matrix = [row[:] for row in matrix]
         self.variables=variables
         self.pivot_columns=[]
 
 
-    def _forward_elimination(self):
+    def _forward_eliminate(self):
         matrix = self.matrix
         self.pivot_columns = []
 
@@ -45,7 +46,7 @@ class GaussianSolver:
         return matrix
 
 
-    def _back_substitution(self):
+    def _back_substitute(self):
         matrix = self.matrix
 
         num_variables = len(matrix[0]) - 1
@@ -94,8 +95,13 @@ class GaussianSolver:
 
         return None
 
+    def _rank(self) -> int:
+        """Return the number of pivots found during elimination."""
+        return len(self.pivot_columns)
 
-    def solve(self):
+
+    def solve(self) -> dict[str, float]:
+        """Solve the system and return each variable's value."""
         num_equations=len(self.matrix)
         num_variables=len(self.variables)
 
@@ -103,7 +109,7 @@ class GaussianSolver:
             raise DimensionMismatchException(num_equations,self.variables)
 
 
-        self._forward_elimination()
+        self._forward_eliminate()
         
         inconsistent_row = self._find_inconsistent_row()
 
@@ -111,16 +117,17 @@ class GaussianSolver:
             raise InconsistentSystemException(inconsistent_row[-1])
 
 
-        rank = len(self.pivot_columns)
+        rank = self._rank()
 
         if rank < num_variables:
             raise InfiniteSolutionsException(rank, num_variables)
 
 
-        solution = self._back_substitution()
+        solution = self._back_substitute()
         return dict(zip(self.variables, solution))
 
 
 
-    def get_metadata(self):
+    def get_metadata(self)-> dict:
+        """Return the number of variables and equations."""
         return {"num_variables": len(self.variables),"num_equations": len(self.matrix)}
